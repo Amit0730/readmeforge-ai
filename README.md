@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReadmeForge AI
 
-## Getting Started
+Writes a first README for a project. It reads a public GitHub repository, or takes details that you type in, and builds a README from what it finds.
 
-First, run the development server:
+> **Status:** the app does not start at the moment. See [known issues](#known-issues).
+
+## What it does
+
+- Reads the description, languages, licence, files and settings of a public repository through the GitHub API
+- Recognises languages, frameworks, databases and tools from the files
+- Finds install, start and build commands and the variables in `.env.example`
+- Four templates: developer, portfolio, open source and minimal
+- A Markdown editor with a preview
+- A quality score, warnings about missing parts, and badges that you can turn on and off
+- Earlier versions, kept in your browser
+- Copy the README or download it as `README.md`
+- An optional assistant that uses Gemini
+
+Only the assistant uses AI. The README itself is built with fixed rules in `src/lib/readme-generator.ts`, so check the text before you publish it.
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/Amit0730/readmeforge-ai.git
+cd readmeforge-ai
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Both settings are optional. Put them in a file named `.env.local` and never commit it.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | More requests per hour to the GitHub API. A token without any permissions is enough for public repositories |
+| `GEMINI_API_KEY` | Turns on the assistant. Your README and project details are then sent to Google |
 
-## Learn More
+## Known issues
 
-To learn more about Next.js, take a look at the following resources:
+- **The pages do not build.** `src/app/page.tsx` and `src/app/dashboard/page.tsx` import a `Github` icon that `lucide-react` 1.x no longer has. Replace that icon to start the app.
+- The assistant asks for `gemini-2.0-flash`, which Google has [shut down](https://ai.google.dev/gemini-api/docs/changelog). Change the model name in `src/app/api/ai-assist/route.ts`.
+- Private repositories are not supported. Type the details in instead.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where to find things
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File | Contents |
+| --- | --- |
+| `src/lib/github.ts` | Reads the repository |
+| `src/lib/tech-detector.ts` | Recognises technologies |
+| `src/lib/readme-generator.ts` | Templates, quality score and badges |
+| `src/app/dashboard/page.tsx` | The dashboard |
 
-## Deploy on Vercel
+## Built with
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, TypeScript, Tailwind CSS, Zustand, CodeMirror, react-markdown
