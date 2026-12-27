@@ -75,10 +75,8 @@ export async function getRepoInfo(owner: string, repo: string, token?: string): 
     forks: data.forks_count,
     openIssues: data.open_issues_count,
     defaultBranch: data.default_branch,
-    createdAt: data.created_at,
     updatedAt: data.updated_at,
     owner: data.owner.login,
-    isPrivate: data.private,
   };
 }
 
@@ -135,12 +133,10 @@ function parseEnvExample(content: string): EnvVariable[] {
     if (eqIndex === -1) continue;
 
     const key = trimmed.substring(0, eqIndex).trim();
-    const value = trimmed.substring(eqIndex + 1).trim();
 
     vars.push({
       key,
       description: '',
-      example: value || `your_${key.toLowerCase()}`,
       required: true,
     });
   }
@@ -319,19 +315,11 @@ export async function analyzeRepository(url: string, token?: string): Promise<An
     npmDevDeps
   );
 
-  // Step 7: Check for Docker and CI
-  const hasDockerfile = configFiles.includes('Dockerfile') ||
-    configFiles.includes('docker-compose.yml') ||
-    configFiles.includes('docker-compose.yaml');
-  const hasCI = fileTree.some(f => f.path.startsWith('.github/workflows/'));
-
   return {
     repo: repoInfo,
     technologies,
     fileTree,
     envVariables,
-    hasDockerfile,
-    hasCI,
     packageManager,
     installCommand,
     startCommand,

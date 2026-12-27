@@ -2,7 +2,7 @@
 
 Writes a first README for a project. It reads a public GitHub repository, or takes details that you type in, and builds a README from what it finds.
 
-> **Status:** the app does not start at the moment. See [known issues](#known-issues).
+![The start page of ReadmeForge AI](docs/screenshot.png)
 
 ## What it does
 
@@ -31,18 +31,18 @@ npm run dev
 
 Open http://localhost:3000.
 
-Both settings are optional. Put them in a file named `.env.local` and never commit it.
+All settings are optional. Put them in a file named `.env.local` and never commit it.
 
 | Variable | Purpose |
 | --- | --- |
 | `GITHUB_TOKEN` | More requests per hour to the GitHub API. A token without any permissions is enough for public repositories |
 | `GEMINI_API_KEY` | Turns on the assistant. Your README and project details are then sent to Google |
+| `GEMINI_MODEL` | Another model for the assistant. The default is `gemini-3.5-flash-lite` |
 
-## Known issues
+## Limits
 
-- **The pages do not build.** `src/app/page.tsx` and `src/app/dashboard/page.tsx` import a `Github` icon that `lucide-react` 1.x no longer has. Replace that icon to start the app.
-- The assistant asks for `gemini-2.0-flash`, which Google has [shut down](https://ai.google.dev/gemini-api/docs/changelog). Change the model name in `src/app/api/ai-assist/route.ts`.
 - Private repositories are not supported. Type the details in instead.
+- Features and usage cannot be read from the code. Add them yourself in the editor.
 
 ## Where to find things
 

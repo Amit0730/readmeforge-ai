@@ -105,8 +105,8 @@ export function generateReadme(
   const envVars    = analysis?.envVariables ?? manual?.envVariables ?? [];
   const files      = analysis?.fileTree ?? [];
   const installCmd = analysis?.installCommand ?? manual?.installCommands ?? '';
-  const startCmd   = analysis?.scripts?.dev ? `${analysis.packageManager === 'yarn' ? 'yarn' : analysis.packageManager === 'pnpm' ? 'pnpm' : 'npm run'} dev` : (manual?.runCommand ?? '');
-  const buildCmd   = analysis?.scripts?.build ? `${analysis.packageManager === 'yarn' ? 'yarn' : analysis.packageManager === 'pnpm' ? 'pnpm' : 'npm run'} build` : '';
+  const startCmd   = analysis?.startCommand ?? manual?.runCommand ?? '';
+  const buildCmd   = analysis?.buildCommand ?? '';
   const deploy     = manual?.deploymentPlatform ?? '';
   const author     = manual?.authorName ?? analysis?.repo?.owner ?? '';
   const authorUrl  = manual?.authorGithub ?? (analysis?.repo ? `https://github.com/${analysis.repo.owner}` : '');

@@ -12,7 +12,6 @@ export interface RepoInfo {
   languages: Record<string, number>;
   topics: string[];
   license: string | null;
-  licenseName: string | null;
   url: string;
   homepage: string | null;
   stars: number;
@@ -56,21 +55,13 @@ export interface AnalysisResult {
   repo: RepoInfo;
   technologies: DetectedTech[];
   fileTree: FileTreeItem[];
-  treeTruncated: boolean;
   envVariables: EnvVariable[];
-  envSource: string | null;
   packageManager: string | null;
-  scripts: Record<string, string>;
   installCommand: string | null;
-  nodeEngine: string | null;
-  pythonVersion: string | null;
-  dockerPort: string | null;
+  startCommand: string | null;
+  buildCommand: string | null;
   existingReadme: string | null;
-  readmeFeatures: string[];
   configFiles: string[];
-  analyzedAt: string;
-  /** Where the analysis ran: server API route or browser fallback. */
-  analyzedBy: 'server' | 'browser';
 }
 
 // ---- Manual / supplementary input ----

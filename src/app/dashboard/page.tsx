@@ -13,9 +13,10 @@ import {
   Download, Copy, Trash2, RotateCcw, Search, Undo2, Redo2,
   Maximize2, Minimize2, Upload, X, GripVertical, Plus, Check,
   AlertTriangle, Info, ChevronDown, Send, Bot, ArrowRight,
-  Github, Star, ChevronRight, RefreshCw, Loader2, CheckCircle2,
+  Star, ChevronRight, RefreshCw, Loader2, CheckCircle2,
   AlertCircle, BookOpen, Code2, Zap,
 } from "lucide-react";
+import { GithubIcon } from "@/components/github-icon";
 import { useStore } from "@/lib/store";
 import type {
   DashboardView, ReadmeTemplate, Badge, Screenshot,
@@ -231,7 +232,7 @@ function GeneratePanel() {
                 : "bg-dark-800 text-dark-300 border border-dark-700 hover:text-white"
             }`}
           >
-            <Github className="w-4 h-4" /> GitHub Repository
+            <GithubIcon className="w-4 h-4" /> GitHub Repository
           </button>
           <button
             onClick={() => setInputMode("manual")}

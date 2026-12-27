@@ -14,12 +14,12 @@ import {
   Star,
   Zap,
   ArrowRight,
-  Github,
   CheckCircle2,
   Code2,
   Download,
   MessageSquare,
 } from "lucide-react";
+import { GithubIcon } from "@/components/github-icon";
 import { useState, useEffect } from "react";
 
 /* ─────────── LANDING PAGE ─────────── */
@@ -49,7 +49,7 @@ export default function LandingPage() {
               rel="noopener noreferrer"
               className="btn-icon"
             >
-              <Github className="w-4 h-4" />
+              <GithubIcon className="w-4 h-4" />
             </a>
             <Link href="/dashboard" className="btn-primary text-sm flex items-center gap-1.5">
               Get Started <ArrowRight className="w-3.5 h-3.5" />
@@ -223,7 +223,7 @@ export default function LandingPage() {
               rel="noopener noreferrer"
               className="hover:text-white transition flex items-center gap-1"
             >
-              <Github className="w-4 h-4" /> GitHub
+              <GithubIcon className="w-4 h-4" /> GitHub
             </a>
             <span>&copy; {new Date().getFullYear()} Amit Kumar Singh</span>
           </div>
