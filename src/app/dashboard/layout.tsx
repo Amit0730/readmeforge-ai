@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Dashboard — ReadmeForge AI",
@@ -10,5 +11,6 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  // The page reads the URL with useSearchParams, which needs a boundary to be built.
+  return <Suspense>{children}</Suspense>;
 }

@@ -5,6 +5,7 @@
 import { NextResponse } from 'next/server';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 export async function POST(request: Request) {
   try {
@@ -46,7 +47,7 @@ CURRENT README:
 ${currentReadme}`;
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -55,7 +56,6 @@ ${currentReadme}`;
             { role: 'user', parts: [{ text: systemPrompt + '\n\nUser request: ' + message }] },
           ],
           generationConfig: {
-            temperature: 0.7,
             maxOutputTokens: 8192,
           },
         }),

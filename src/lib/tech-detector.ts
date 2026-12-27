@@ -95,9 +95,9 @@ const techRules: TechRule[] = [
   { name: 'pytest', category: 'testing', detect: ctx => (ctx.fileContents['requirements.txt'] || '').includes('pytest'), source: () => 'requirements.txt' },
 
   // ---- Bundlers ----
-  { name: 'Vite', category: 'bundler', detect: ctx => ctx.npmDevDeps.includes('vite') || ctx.configFiles.includes('vite.config.ts') || ctx.configFiles.includes('vite.config.js'), source: () => 'package.json' },
-  { name: 'Webpack', category: 'bundler', detect: ctx => ctx.npmDevDeps.includes('webpack') || ctx.configFiles.includes('webpack.config.js'), source: () => 'package.json' },
-  { name: 'Turbopack', category: 'bundler', detect: ctx => (ctx.fileContents['package.json'] || '').includes('turbo'), source: () => 'package.json' },
+  { name: 'Vite', category: 'tooling', detect: ctx => ctx.npmDevDeps.includes('vite') || ctx.configFiles.includes('vite.config.ts') || ctx.configFiles.includes('vite.config.js'), source: () => 'package.json' },
+  { name: 'Webpack', category: 'tooling', detect: ctx => ctx.npmDevDeps.includes('webpack') || ctx.configFiles.includes('webpack.config.js'), source: () => 'package.json' },
+  { name: 'Turbopack', category: 'tooling', detect: ctx => (ctx.fileContents['package.json'] || '').includes('turbo'), source: () => 'package.json' },
 ];
 
 export function detectTechnologies(
@@ -117,8 +117,7 @@ export function detectTechnologies(
         detected.push({
           name: rule.name,
           category: rule.category,
-          confidence: 'high',
-          source: rule.source(ctx),
+          evidence: rule.source(ctx),
         });
       }
     } catch {
@@ -126,14 +125,13 @@ export function detectTechnologies(
     }
   }
 
-  // Add languages from GitHub API as medium confidence if not already detected
+  // Add languages that only the GitHub API reports
   for (const [lang] of Object.entries(repo.languages)) {
     if (!detected.some(t => t.name.toLowerCase() === lang.toLowerCase())) {
       detected.push({
         name: lang,
         category: 'language',
-        confidence: 'medium',
-        source: 'GitHub API',
+        evidence: 'GitHub API',
       });
     }
   }
